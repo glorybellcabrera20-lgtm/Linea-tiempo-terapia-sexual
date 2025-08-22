@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de la Terapia Sexual y de Parejas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(180deg, #ff6b6b, #4ecdc4);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            animation-delay: 0.2s;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0%;
+            animation-delay: 0.4s;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: 4px solid white;
+            top: 30px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 25px;
+            background: white;
+            position: relative;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            top: 30px;
+            right: -15px;
+            border: 15px solid;
+            border-color: transparent transparent transparent white;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -15px;
+            border-color: transparent white transparent transparent;
+        }
+
+        .date {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-bottom: 2px solid #f39c12;
+            padding-bottom: 5px;
+        }
+
+        .description {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .key-points {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #4ecdc4;
+        }
+
+        .key-points h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .key-points ul {
+            padding-left: 20px;
+        }
+
+        .key-points li {
+            margin-bottom: 5px;
+            color: #666;
+        }
+
+        .icon {
+            font-size: 2em;
+            color: #4ecdc4;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .read-more {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .read-more:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 50px;
+            }
+            
+            .timeline-item::after {
+                left: 10px !important;
+            }
+            
+            .timeline-content::before {
+                left: -15px !important;
+                border-color: transparent white transparent transparent !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠💕 Historia de la Terapia Sexual y de Parejas</h1>
+            <p>Un recorrido por los hitos más importantes en el desarrollo de la sexoterapia</p>
+        </div>
+
+        <div class="timeline">
+            <!-- Antecedentes Históricos -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="date">Siglo XIX - 1900</div>
+                    <div class="title">🏛️ Fundamentos Históricos Tempranos</div>
+                    <div class="description">
+                        Los primeros acercamientos científicos a la sexualidad humana surgieron en el contexto médico-psiquiátrico del siglo XIX, con figuras como Richard von Krafft-Ebing.
+                    </div>
+                    <div class="key-points">
+                        <h4>Puntos Clave:</h4>
+                        <ul>
+                            <li>Richard von Krafft-Ebing publica "Psychopathia Sexualis" (1886)</li>
+                            <li>Havelock Ellis inicia estudios sistemáticos de sexualidad</li>
+                            <li>Enfoque patologizante inicial de la sexualidad</li>
+                        </ul>
+                    </div>
+                    <button class="read-more" onclick="openModal('modal1')">Leer más</button>
+                </div>
+            </div>
+
+            <!-- Freud -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="date">1900 - 1939</div>
+                    <div class="title">🧠 Aportes de Sigmund Freud</div>
+                    <div class="description">
+                        Freud revolucionó la comprensión de la sexualidad humana, estableciendo las bases teóricas que influenciarían la terapia sexual durante décadas.
+                    </div>
+                    <div class="key-points">
+                        <h4>Contribuciones Principales:</h4>
+                        <ul>
+                            <li>"Tres ensayos sobre teoría sexual" (1905)</li>
+                            <li>Concepto de libido y desarrollo psicosexual</li>
+                            <li>Importancia del inconsciente en la sexualidad</li>
+                            <li>Análisis de casos como "Dora" y otros</li>
+                        </ul>
+                    </div>
+                    <button class="read-more" onclick="openModal('modal2')">Leer más</button>
+                </div>
+            </div>
+
+            <!-- Kinsey -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="date">1948 - 1953</div>
+                    <div class="title">📊 Informes Kinsey</div>
+                    <div class="description">
+                        Alfred Kinsey marca un antes y después en el estudio científico de la sexualidad humana con sus famosos informes sobre comportamiento sexual.
+                    </div>
+                    <div class="key-points">
+                        <h4>Impacto:</h4>
+                        <ul>
+                            <li>"Comportamiento Sexual del Hombre" (1948)</li>
+                            <li>"Comportamiento Sexual de la Mujer" (1953)</li>
+                            <li>Primera gran investigación empírica sobre sexualidad</li>
+                            <li>Desmitificación de tabúes sexuales</li>
+                        </ul>
+                    </div>
+                    <button class="read-more" onclick="openModal('modal3')">Leer más</button>
+                </div>
+            </div>
+
+            <!-- Masters y Johnson -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="date">1966 - 1970</div>
+                    <div class="title">🔬 Modelo de Masters y Johnson</div>
+                    <div class="description">
+                        William Masters y Virginia Johnson establecen las bases de la terapia sexual moderna con su enfoque científico y conductual.
+                    </div>
+                    <div class="key-points">
+                        <h4>Innovaciones Clave:</h4>
+                        <ul>
+                            <li>Modelo tetrafásico de respuesta sexual (excitación, meseta, orgasmo, resolución)</li>
+                            <li>"Insuficiencia Sexual Humana" (1970)</li>
+                            <li>Terapia sexual conductual en pareja</li>
+                            <li>Técnicas como focalización sensorial</li>
+                        </ul>
+                    </div>
+                    <button class="read-more" onclick="openModal('modal4')">Leer más</button>
+                </div>
+            </div>
+
+            <!-- Kaplan -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="date">1974 - 1979</div>
+                    <div class="title">💝 Modelo de Helen Singer Kaplan</div>
+                    <div class="description">
+                        Kaplan integra elementos psicodinámicos y conductuales, desarrollando el modelo trifásico de respuesta sexual.
+                    </div>
+                    <div class="key-points">
+                        <h4>Aportes Principales:</h4>
+                        <ul>
+                            <li>Modelo trifásico: deseo, excitación, orgasmo</li>
+                            <li>"La Nueva Terapia Sexual" (1974)</li>
+                            <li>Integración de psicoanálisis y terapia conductual</li>
+                            <li>Enfoque en trastornos del deseo sexual</li>
+                        </ul>
+                    </div>
+                    <button class="read-more" onclick="openModal('modal5')">Leer más</button>
+                </div>
+            </div>
+
+            <!-- PLISSIT -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="date">1976</div>
+                    <div class="title">🎯 Modelo PLISSIT</div>
+                    <div class="description">
+                        Jack Annon desarrolla el modelo PLISSIT, un esquema estructurado para la intervención en problemas sexuales con diferentes niveles de intensidad.
+                    </div>
+                    <div class="key-points">
+                        <h4>Niveles del Modelo:</h4>
+                        <ul>
+                            <li><strong>P</strong>ermiso - Dar permiso para normalizar</li>
+                            <li><strong>LI</strong>mited Information - Información limitada</li>
+                            <li><strong>S</strong>pecific Suggestions - Sugerencias específicas</li>
+                            <li><strong>I</strong>ntensive <strong>T</strong>herapy - Terapia intensiva</li>
+                        </ul>
+                    </div>
+                    <button class="read-more" onclick="openModal('modal6')">Leer más</button>
+                </div>
+            </div>
+
+            <!-- EPITEX -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="date">1990s</div>
+                    <div class="title">🌟 Modelo EPITEX</div>
+                    <div class="description">
+                        Adaptación española del modelo PLISSIT, desarrollado para el contexto hispanohablante con enfoques culturalmente adaptados.
+                    </div>
+                    <div class="key-points">
+                        <h4>Componentes:</h4>
+                        <ul>
+                            <li><strong>E</strong>ducación sexual</li>
+                            <li><strong>P</strong>ermiso y tranquilización</li>
+                            <li><strong>I</strong>nformación específica</li>
+                            <li><strong>T</strong>erapia sexual específica</li>
+                        </ul>
+                    </div>
+                    <button class="read-more" onclick="openModal('modal7')">Leer más</button>
+                </div>
+            </div>
+
+            <!-- Otros Modelos -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="date">1980s - 2000s</div>
+                    <div class="title">🧩 Otros Modelos Integrativos</div>
+                    <div class="description">
+                        Desarrollo de enfoques multidisciplinarios que integran diferentes corrientes psicoterapéuticas en el tratamiento de la sexualidad.
+                    </div>
+                    <div class="key-points">
+                        <h4>Enfoques Principales:</h4>
+                        <ul>
+                            <li>Terapia Cognitivo-Conductual aplicada a sexualidad</li>
+                            <li>Terapia Sistémica y de Parejas</li>
+                            <li>Mindfulness y Terapias de Tercera Generación</li>
+                            <li>Enfoques biomédicos integrados</li>
+                        </ul>
+                    </div>
+                    <button class="read-more" onclick="openModal('modal8')">Leer más</button>
+                </div>
+            </div>
+
+            <!-- Era Moderna -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="date">2000 - Presente</div>
+                    <div class="title">🚀 Era Moderna y Futuro</div>
+                    <div class="description">
+                        La terapia sexual contemporánea integra neurociencias, medicina sexual avanzada y tecnologías emergentes.
+                    </div>
+                    <div class="key-points">
+                        <h4>Tendencias Actuales:</h4>
+                        <ul>
+                            <li>Terapia sexual online y telemedicina</li>
+                            <li>Enfoque biopsicosocial integral</li>
+                            <li>Diversidad sexual e identidad de género</li>
+                            <li>Medicina sexual personalizada</li>
+                        </ul>
+                    </div>
+                    <button class="read-more" onclick="openModal('modal9')">Leer más</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modales para información detallada -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal1')">&times;</span>
+            <h2>Fundamentos Históricos Tempranos</h2>
+            <p>Los primeros estudios científicos de la sexualidad surgieron en el contexto médico del siglo XIX. Richard von Krafft-Ebing (1840-1902) fue pionero con "Psychopathia Sexualis" (1886), clasificando comportamientos sexuales desde una perspectiva médico-legal.</p>
+            <p>Havelock Ellis (1859-1939) continuó esta labor con "Studies in the Psychology of Sex", adoptando una visión más comprensiva y menos patologizante. Estos trabajos establecieron las bases para el estudio científico posterior de la sexualidad humana.</p>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal2')">&times;</span>
+            <h2>Aportes de Sigmund Freud</h2>
+            <p>Freud revolucionó la comprensión de la sexualidad con sus teorías psicoanalíticas. Sus "Tres ensayos sobre teoría sexual" (1905) establecieron conceptos fundamentales como las fases del desarrollo psicosexual y la importancia de la libido.</p>
+            <p>Introdujo la idea de que los conflictos sexuales inconscientes podían manifestarse como síntomas neuróticos, sentando las bases para la psicoterapia sexual psicoanalítica. Su trabajo con casos como "Dora" demostró la conexión entre traumas sexuales y síntomas psicológicos.</p>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal3')">&times;</span>
+            <h2>Informes Kinsey</h2>
+            <p>Alfred Kinsey (1894-1956) condujo la primera gran investigación empírica sobre comportamiento sexual humano. Sus informes sobre el comportamiento sexual masculino (1948) y femenino (1953) revolucionaron la comprensión de la sexualidad.</p>
+            <p>Basándose en entrevistas a más de 17,000 personas, Kinsey demostró la diversidad del comportamiento sexual humano y desafió muchas creencias culturales de la época. Introdujo la famosa escala Kinsey de orientación sexual y documentó prácticas sexuales hasta entonces tabúes.</p>
+        </div>
+    </div>
+
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal4')">&times;</span>
+            <h2>Modelo de Masters y Johnson</h2>
+            <p>William Masters (1915-2001) y Virginia Johnson (1925-2013) establecieron las bases de la terapia sexual moderna. Su investigación en laboratorio documentó la respuesta sexual humana en cuatro fases: excitación, meseta, orgasmo y resolución.</p>
+            <p>Desarrollaron técnicas terapéuticas revolucionarias como la focalización sensorial y el tratamiento conjunto de parejas. Su enfoque conductual se alejó del psicoanálisis, enfocándose en técnicas específicas para resolver disfunciones sexuales. Sus tasas de éxito reportadas fueron extraordinariamente altas para la época.</p>
+        </div>
+    </div>
+
+    <div id="modal5" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal5')">&times;</span>
+            <h2>Modelo de Helen Singer Kaplan</h2>
+            <p>Helen Singer Kaplan (1929-1995) integró el psicoanálisis con las técnicas conductuales de Masters y Johnson. Su modelo trifásico de respuesta sexual (deseo, excitación, orgasmo) añadió el componente del deseo, ausente en el modelo anterior.</p>
+            <p>Kaplan desarrolló tratamientos específicos para trastornos del deseo sexual y estableció la importancia de abordar tanto los aspectos conductuales como los conflictos inconscientes. Su "Nueva Terapia Sexual" (1974) se convirtió en texto fundamental en el campo.</p>
+        </div>
+    </div>
+
+    <div id="modal6" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal6')">&times;</span>
+            <h2>Modelo PLISSIT</h2>
+            <p>Desarrollado por Jack Annon en 1976, el modelo PLISSIT proporciona un framework estructurado para la intervención en problemas sexuales. El modelo se basa en cuatro niveles de intervención de intensidad creciente:</p>
+            <ul>
+                <li><strong>Permiso:</strong> Validar y normalizar experiencias sexuales</li>
+                <li><strong>Información Limitada:</strong> Proporcionar educación sexual básica</li>
+                <li><strong>Sugerencias Específicas:</strong> Técnicas y ejercicios dirigidos</li>
+                <li><strong>Terapia Intensiva:</strong> Intervención psicoterapéutica profunda</li>
+            </ul>
+            <p>Este modelo permite a profesionales de diferentes niveles de especialización intervenir apropiadamente según su formación y la complejidad del caso.</p>
+        </div>
+    </div>
+
+    <div id="modal7" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal7')">&times;</span>
+            <h2>Modelo EPITEX</h2>
+            <p>El modelo EPITEX es una adaptación española del PLISSIT, desarrollado para responder mejor a las características culturales hispanohablantes. Sus componentes son:</p>
+            <ul>
+                <li><strong>Educación:</strong> Información sexual integral y científica</li>
+                <li><strong>Permiso:</strong> Autorización para experimentar y normalizar</li>
+                <li><strong>Información específica:</strong> Datos dirigidos al problema particular</li>
+                <li><strong>Terapia sexual:</strong> Intervención especializada intensiva</li>
+            </ul>
+            <p>Este modelo ha demostrado eficacia en el tratamiento de disfunciones sexuales y se ha adaptado a diferentes contextos culturales latinoamericanos.</p>
+        </div>
+    </div>
+
+    <div id="modal8" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal8')">&times;</span>
+            <h2>Otros Modelos Integrativos</h2>
+            <p>A partir de los años 80, surgieron múltiples enfoques que integraron diferentes corrientes psicoterapéuticas:</p>
+            <h3>Terapia Cognitivo-Conductual (TCC)</h3>
+            <p>Aplicación de técnicas de modificación de pensamientos disfuncionales y conductas sexuales inadaptadas.</p>
+            <h3>Terapia Sistémica</h3>
+            <p>Enfoque en dinámicas relacionales y comunicación en la pareja, desarrollado por terapeutas como Barry McCarthy.</p>
+            <h3>Mindfulness</h3>
+            <p>Integración de técnicas de atención plena para mejorar la conexión mente-cuerpo en la experiencia sexual.</p>
+            <h3>Enfoque Biopsicosocial</h3>
+            <p>Integración de factores biológicos, psicológicos y sociales en el diagnóstico y tratamiento.</p>
+        </div>
+    </div>
+
+    <div id="modal9" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal9')">&times;</span>
+            <h2>Era Moderna y Futuro</h2>
+            <p>La terapia sexual contemporánea se caracteriza por:</p>
+            <h3>Avances Tecnológicos</h3>
+            <p>Terapia online, aplicaciones móviles, realidad virtual para tratamiento de disfunciones sexuales.</p>
+            <h3>Medicina Sexual</h3>
+            <p>Integración de tratamientos farmacológicos con psicoterapia, medicina personalizada basada en genética.</p>
+            <h3>Diversidad e Inclusión</h3>
+            <p>Enfoques afirmativos para diversidad sexual, identidad de género y relaciones no monogámicas.</p>
+            <h3>Neurociencias</h3>
+            <p>Comprensión del cerebro sexual, aplicación de neurofeedback y estimulación cerebral.</p>
+            <h3>Futuro</h3>
+            <p>Inteligencia artificial para diagnóstico, terapias personalizadas basadas en big data, y enfoques preventivos en salud sexual.</p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "block";
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+
+        // Cerrar modal al hacer clic fuera de él
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+
+        // Animación de entrada para los elementos de la línea de tiempo
+        function animateTimeline() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            timelineItems.forEach(item => {
+                observer.observe(item);
+            });
+        }
+
+        // Inicializar animaciones cuando se carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            animateTimeline();
+        });
+    </script>
+</body>
+</html>
